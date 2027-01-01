@@ -719,8 +719,179 @@ def fig14():
     f.build(OUT / "fig14.pdf")
 
 
+def ga():
+    """Graphical abstract, 180 x 86 mm, in the frame of the figures. Six numbered panels read left to
+    right, top row then bottom row: nonlinear well test, polynomial lift, POD basis, re-projected
+    queries, parametric operator inference and Bayesian inversion. Columns 44, 66, 44 mm with 13 mm
+    gaps, every panel 32 mm high. The curves are schematic."""
+    CX = (0.0, 57.0, 136.0)
+    CW = (44.0, 66.0, 44.0)
+    RY = (47.0, 3.0)
+    PH = 32.0
+    LA, LC, LF, LD, LS = 0.4, 0.5, 1.1, 0.4, 0.25
+    B = [rf"""\tikzset{{ax/.style={{-{{Stealth[length=1.3mm, width=1.0mm]}}, line width={LA}pt}},
+    lab/.style={{font=\footnotesize, inner sep=1pt}}, sm/.style={{font=\scriptsize, inner sep=1pt}},
+    head/.style={{font=\footnotesize, text=cK!80, inner sep=0pt, anchor=south}}}}"""]
+
+
+    def pan(c, r):
+        x0, y0 = CX[c], RY[r]
+        return lambda u, v: (x0 + u, y0 + v)
+
+
+    def pt(p):
+        return f"({p[0]:.2f},{p[1]:.2f})"
+
+
+    def line(T, pts):
+        return " ".join(pt(T(u, v)) for u, v in pts)
+
+
+    def axes(T, u0, v0, u1, v1, xl, yl):
+        return [rf"\draw[ax] {pt(T(u0, v0))} -- {pt(T(u1, v0))};",
+                rf"\draw[ax] {pt(T(u0, v0))} -- {pt(T(u0, v1))};",
+                rf"\node[lab, anchor=north east] at {pt(T(u1, v0 - 0.4))} {{{xl}}};",
+                rf"\node[lab, anchor=north west] at {pt(T(u0 + 0.6, v1))} {{{yl}}};"]
+
+
+    def head(c, r, text, k):
+        return (rf"\node[head] (h{k}) at ({CX[c] + CW[c] / 2:.2f},{RY[r] + PH + 2.0:.2f}) {{{text}}};"
+                rf"\node[circle, draw=cK!80, line width={LA}pt, inner sep=0pt, minimum size=3.6mm, font=\scriptsize, text=cK!80, anchor=east] "
+                rf"at ([xshift=-1.2mm, yshift=0.75mm]h{k}.south west) {{{k}}};")
+
+
+    def block(T, u, vt, w, h, col, lev, lab=None, labpos='below'):
+        out = [rf"\filldraw[fill={col}!{lev}, draw=cK, line width={LS + 0.1}pt] {pt(T(u, vt))} rectangle ++({w},{-h});"]
+        if lab:
+            if labpos == 'in':
+                out.append(rf"\node[sm] at {pt(T(u + w / 2, vt - h / 2))} {{{lab}}};")
+            else:
+                out.append(rf"\node[sm, anchor=north] at {pt(T(u + w / 2, vt - h - 0.4))} {{{lab}}};")
+        return out
+
+
+    # 1. nonlinear well test (top left)
+    T = pan(0, 0)
+    B.append(head(0, 0, "nonlinear well test", 1))
+    U0, V0, U1, V1 = 4.0, 13.0, 42.0, 31.0
+    B += axes(T, U0, V0, U1, V1, r'$t$', r'$p_w$')
+    tt = np.linspace(0, 1, 80)
+    tb = 0.55
+    p_dd = lambda x: 0.55 * (1 - np.exp(-x / 0.05)) + 0.18 * x
+    pw = np.where(tt < tb, 1 - p_dd(tt), 1 - p_dd(tb) + (p_dd(tb) - 0.06) * (1 - np.exp(-(tt - tb) / 0.05)))
+    pl = 1 - 0.50 * (1 - np.exp(-tt / 0.05)) - 0.13 * tt
+    pl = np.where(tt < tb, pl, pl[np.searchsorted(tt, tb)] + (1 - 0.04 - pl[np.searchsorted(tt, tb)]) * (1 - np.exp(-(tt - tb) / 0.05)))
+    fu = lambda x: U0 + 1.5 + (U1 - U0 - 4) * x
+    fv = lambda v: V0 + 1.0 + (V1 - V0 - 4) * v
+    B.append(rf"\draw[cR, dashed, line width={LD}pt] plot[smooth] coordinates {{{line(T, zip(fu(tt[::2]), fv(pl[::2])))}}};")
+    B.append(rf"\draw[cK, line width={LC}pt] plot[smooth] coordinates {{{line(T, zip(fu(tt[::2]), fv(pw[::2])))}}};")
+    B.append(rf"\node[sm, anchor=west, text=cR] at {pt(T(fu(0.62), fv(0.30)))} {{linear}};")
+    # rate history
+    qb, qt = 6.2, 9.6
+    B.append(rf"\draw[line width={LS}pt] {pt(T(fu(0), qb))} -- {pt(T(fu(1), qb))};")
+    B.append(rf"\draw[cK, line width={LC}pt] {pt(T(fu(0), qb))} -- {pt(T(fu(0), qt))} -- {pt(T(fu(tb), qt))} -- {pt(T(fu(tb), qb))};")
+    B.append(rf"\node[sm, anchor=east] at {pt(T(fu(0) - 0.6, (qb + qt) / 2))} {{$q$}};")
+    B.append(rf"\node[sm, anchor=north] at {pt(T(22, 4.4))} {{$k(p)=k_0\,e^{{-\gamma(p_i-p)}},\ \ Z(p),\ \mu(p)$}};")
+
+    # 2. polynomial lift (top middle)
+    T = pan(1, 0)
+    B.append(head(1, 0, "polynomial lift", 2))
+    B.append(rf"\node[lab, anchor=west] at {pt(T(0.5, 27.0))} {{$z=e^{{-\gamma(p_i-p)}}-1$}};")
+    B.append(rf"\node[lab, anchor=west] at {pt(T(0.5, 20.5))} {{$\dfrac{{\mathrm d\mathbf z}}{{\mathrm dt}}=-\mathbf K\mathbf z-\mathbf z\circ(\mathbf K\mathbf z)$}};")
+    B.append(rf"\node[sm, anchor=west, text=cB] at {pt(T(0.5, 14.6))} {{liquid, exactly quadratic}};")
+    # gas: Phi(y) plot
+    U0, V0, U1, V1 = 39.0, 11.0, 64.0, 31.0
+    B += axes(T, U0, V0, U1, V1, r'$y$', r'$\Phi$')
+    yy = np.linspace(0, 1, 50)
+    ph = 0.15 * yy + 0.35 * yy ** 2 + 0.45 * yy ** 3
+    gu = lambda x: U0 + 1.0 + (U1 - U0 - 4) * x
+    gv = lambda v: V0 + 1.0 + (V1 - V0 - 5) * v / 0.95
+    B.append(rf"\draw[cK, line width={LC}pt] plot[smooth] coordinates {{{line(T, zip(gu(yy), gv(ph)))}}};")
+    for x in np.linspace(0.08, 0.96, 8):
+        B.append(rf"\fill[cB] {pt(T(gu(x), gv(0.15 * x + 0.35 * x ** 2 + 0.45 * x ** 3)))} circle[radius=0.35mm];")
+    B.append(rf"\node[sm, anchor=north west, text=cB] at {pt(T(U0 + 4.5, V1 - 0.3))} {{$c_1y+c_2y^2+c_3y^3$}};")
+    B.append(rf"\node[lab, anchor=north] at {pt(T(51.0, 8.4))} {{$y=a(p)/a_i-1$}};")
+    B.append(rf"\node[sm, anchor=north, text=cB] at {pt(T(51.0, 3.8))} {{gas, cubic}};")
+    B.append(rf"\node[sm, anchor=north] at {pt(T(18.0, 8.4))} {{$q_{{\mathrm{{sf}}}}=W g(q)\big(\Phi(p_c)-\Phi(p_w)\big)$}};")
+    B.append(rf"\node[sm, anchor=north] at {pt(T(18.0, 3.8))} {{well term kept exact}};")
+
+    # 3. POD basis (top right)
+    T = pan(2, 0)
+    B.append(head(2, 0, "POD basis", 3))
+    U0, V0, U1, V1 = 4.0, 9.0, 42.0, 31.0
+    B += axes(T, U0, V0, U1, V1, r'$i$', r'$\sigma_i$')
+    for i in range(16):
+        u = U0 + 2.0 + 2.2 * i
+        v = V0 + 1.0 + (V1 - V0 - 4) * np.exp(-0.32 * i)
+        col = 'cB' if i < 8 else 'cGr'
+        B.append(rf"\fill[{col}] {pt(T(u, v))} circle[radius=0.35mm];")
+    B.append(rf"\draw[decorate, decoration={{brace, amplitude=0.7mm, mirror}}, cB, line width={LA}pt] {pt(T(U0 + 1.6, V0 - 0.6))} -- {pt(T(U0 + 2.4 + 2.2 * 7, V0 - 0.6))} node[sm, midway, below=0.8mm, text=cB] {{$r$}};")
+    B.append(rf"\node[sm, anchor=north] at {pt(T(22, 4.4))} {{$\mathbf V\in\mathbb R^{{n\times r}},\ \ \hat{{\mathbf y}}=\mathbf V^{{\mathsf T}}\mathbf y$}};")
+
+    # 4. re-projected queries (bottom left)
+    T = pan(0, 1)
+    B.append(head(0, 1, "re-projected queries", 4))
+    U0, V0, U1, V1 = 4.0, 13.0, 42.0, 31.0
+    B += axes(T, U0, V0, U1, V1, r'$\hat y_1$', r'$\hat y_2$')
+    s = np.linspace(0, 1, 40)
+    cu = lambda x: U0 + 2.5 + 22 * x
+    cv = lambda x: V0 + 2.5 + 13 * np.sin(np.pi * 0.85 * x) * (1 - 0.25 * x)
+    B.append(rf"\draw[cGr, line width={LC}pt] plot[smooth] coordinates {{{line(T, zip(cu(s), cv(s)))}}};")
+    rng = np.random.default_rng(3)
+    for x in np.linspace(0.08, 0.92, 7):
+        u, v = cu(x), cv(x)
+        B.append(rf"\fill[cB] {pt(T(u, v))} circle[radius=0.4mm];")
+        du, dv = rng.normal(0, 1.1, 2)
+        B.append(rf"\draw[cB, line width={LS + 0.1}pt] {pt(T(u + du, v + dv))} circle[radius=0.4mm];")
+        B.append(rf"\fill[cA] {pt(T(U0 + 2.5 + 0.8 * (u - U0 - 2.5), V0 + 2.5 + 0.8 * (v - V0 - 2.5)))} +(-0.4mm,-0.4mm) rectangle +(0.4mm,0.4mm);")
+    lu = 31.0
+    B.append(rf"\fill[cB] {pt(T(lu, 28.5))} circle[radius=0.4mm]; \node[sm, anchor=west] at {pt(T(lu + 1.0, 28.5))} {{$\hat{{\mathbf y}}_j$}};")
+    B.append(rf"\draw[cB, line width={LS + 0.1}pt] {pt(T(lu, 25.0))} circle[radius=0.4mm]; \node[sm, anchor=west] at {pt(T(lu + 1.0, 25.0))} {{$\hat{{\mathbf y}}_j+\bm\epsilon_j$}};")
+    B.append(rf"\fill[cA] {pt(T(lu, 21.5))} +(-0.4mm,-0.4mm) rectangle +(0.4mm,0.4mm); \node[sm, anchor=west] at {pt(T(lu + 1.0, 21.5))} {{$\alpha\hat{{\mathbf y}}_j$}};")
+    B.append(rf"\node[sm, anchor=north] at {pt(T(22, 9.6))} {{$\mathbf r_j=\mathbf V^{{\mathsf T}}\mathbf f(\mathbf V\hat{{\mathbf y}}_j)$}};")
+    B.append(rf"\node[sm, anchor=north, text=cR] at {pt(T(22, 4.6))} {{$\dfrac{{\hat{{\mathbf y}}_j-\hat{{\mathbf y}}_{{j-1}}}}{{\delta t_j}}\neq\mathbf V^{{\mathsf T}}\mathbf f(\mathbf V\hat{{\mathbf y}}_j)$}};")
+
+    # 5. parametric operator inference (bottom middle)
+    T = pan(1, 1)
+    B.append(head(1, 1, "parametric operator inference", 5))
+    VT, H = 28.0, 13.0
+    B += block(T, 1.0, VT, 3.0, H, 'cB', 15, r'$\hat{\mathbf y}$')
+    B += block(T, 4.0, VT, 6.0, H, 'cB', 30, r'$\hat{\mathbf y}^{\otimes 2}$')
+    B += block(T, 10.0, VT, 9.0, H, 'cB', 45, r'$\hat{\mathbf y}^{\otimes 3}$')
+    B.append(rf"\draw[decorate, decoration={{brace, amplitude=0.7mm}}, line width={LA}pt] {pt(T(1.0, VT + 0.5))} -- {pt(T(19.0, VT + 0.5))} node[sm, midway, above=0.7mm] {{$\mathbf D$}};")
+    B.append(rf"\node[lab] at {pt(T(21.8, VT - H / 2))} {{$\times$}};")
+    B += block(T, 24.5, VT, 5.0, 2.6, 'cA', 25, r'$\mathbf A_1^{\mathsf T}$', 'in')
+    B += block(T, 24.5, VT - 2.6, 5.0, 4.4, 'cA', 25, r'$\mathbf H_2^{\mathsf T}$', 'in')
+    B += block(T, 24.5, VT - 7.0, 5.0, 7.0, 'cA', 25, r'$\mathbf G_3^{\mathsf T}$', 'in')
+    B.append(rf"\node[lab] at {pt(T(32.2, VT - H / 2))} {{$\approx$}};")
+    B += block(T, 34.8, VT, 3.0, H, 'cG', 20, r'$\mathbf R$')
+    B.append(rf"\node[sm, anchor=west] at {pt(T(40.5, VT - H / 2))} {{$\min_{{\mathbf O}}\|\mathbf D\mathbf O^{{\mathsf T}}-\mathbf R\|_{{\mathrm F}}^2$}};")
+    B.append(rf"\node[lab, anchor=north] at {pt(T(33.0, 10.4))} {{$\dfrac{{\mathrm d\hat{{\mathbf y}}}}{{\mathrm dt}}=s\big(c_1\mathbf A_1\hat{{\mathbf y}}+c_2\mathbf H_2\hat{{\mathbf y}}^{{\otimes 2}}+c_3\mathbf G_3\hat{{\mathbf y}}^{{\otimes 3}}\big)-\hat{{\mathbf b}}\,q_{{\mathrm{{sf}}}}$}};")
+    B.append(rf"\node[sm, anchor=north] at {pt(T(33.0, 3.2))} {{$s=(k/k_{{\mathrm{{ref}}}})/a_i,\quad c_1,c_2,c_3$ from the gas tables}};")
+
+    # 6. Bayesian inversion (bottom right)
+    T = pan(2, 1)
+    B.append(head(2, 1, "Bayesian inversion", 6))
+    U0, V0, U1, V1 = 4.0, 9.0, 42.0, 31.0
+    B += axes(T, U0, V0, U1, V1, r'$k$', r'$\gamma$')
+    rng = np.random.default_rng(7)
+    C = np.array([[1.0, 0.75], [0.75, 1.0]])
+    X = rng.multivariate_normal([0, 0], C, 260)
+    cu, cv = 23.0, 20.0
+    for a, b in X:
+        B.append(rf"\fill[cB!55] {pt(T(cu + 4.2 * a, cv + 3.6 * b))} circle[radius=0.22mm];")
+    w, Vv = np.linalg.eigh(C)
+    ang = np.degrees(np.arctan2(Vv[1, 1] * 3.6, Vv[0, 1] * 4.2))
+    B.append(rf"\draw[cK, line width={LC}pt, rotate around={{{ang:.1f}:{pt(T(cu, cv))}}}] {pt(T(cu, cv))} ellipse ({2 * 4.2 * np.sqrt(w[1]) * 0.95:.2f}mm and {2 * 3.6 * np.sqrt(w[0]) * 1.05:.2f}mm);")
+    B.append(rf"\draw[cR, line width={LF}pt] {pt(T(cu - 1.2, cv))} -- {pt(T(cu + 1.2, cv))} {pt(T(cu, cv - 1.2))} -- {pt(T(cu, cv + 1.2))};")
+    B.append(rf"\node[sm, anchor=north west] at {pt(T(U0 + 5.0, V1 - 0.2))} {{$\pi(\theta\mid p_w^{{\mathrm{{obs}}}})$}};")
+    B.append(rf"\node[sm, anchor=north] at {pt(T(22, 4.4))} {{$\theta=(k,S,Dq,V_w,\gamma)$}};")
+
+    build_raw('graphical_abstract', TZ, "\n".join(B), OUT / "graphical_abstract.pdf", height_mm=86)
+
+
 if __name__ == "__main__":
-    sel = sys.argv[1:] or [f'fig{i:02d}' for i in range(1, 15)]
+    sel = sys.argv[1:] or [f'fig{i:02d}' for i in range(1, 15)] + ['ga']
     OUT.mkdir(exist_ok=True)
     bar = Progress('figures', len(sel))
     for s in sel:

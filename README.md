@@ -9,7 +9,7 @@ Well tests in stress-sensitive formations and gas reservoirs follow nonlinear di
 - `code/` liquid and gas simulators, lifts, reduced models and the script of each study
 - `data/results/` results of the paper
 - `data/field/` field buildup of Kikani and Pedrosa (1991)
-- `figures/` Figs. 1 to 14
+- `figures/` Figs. 1 to 14 and the graphical abstract
 - `run_all.sh`, `run_all.bat` rerun of all studies in order
 - `environment.yml` Python environment
 
