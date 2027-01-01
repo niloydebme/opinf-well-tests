@@ -4,7 +4,7 @@
 
 > N. Deb and M. M. Rahman, *Polynomial lifting and re-projected operator inference for parametric reduced-order models of nonlinear well tests in stress-sensitive and real-gas reservoirs*.
 
-This repository contains the code, data, and figures for the paper above. The code builds non-intrusive reduced-order models of single-well tests by operator inference after a change of variables that makes the reservoir equations polynomial. For a liquid with exponential permeability loss the lifted model is exactly quadratic. For a real gas the mass per unit pore volume makes the accumulation linear, and a cubic represents the flow potential. The well and wellbore terms are kept exact. The operators are learned from the right-hand side of the simulator evaluated at projected, perturbed, and scaled states. One parametric model covers the permeability through a time scale and the other parameters through known scalars, and it serves as the forward model of least-squares and Bayesian interpretation. The repository also includes the finite-volume simulators, the classical interpretation used for comparison, and the scripts that reproduce every table and figure in the paper.
+This repository contains the code, data, and figures for the paper above. The code builds non-intrusive reduced-order models of single-well tests by operator inference after a change of variables that makes the reservoir equations polynomial. For a liquid with exponential permeability loss the lifted model is exactly quadratic. For a real gas the mass per unit pore volume makes the accumulation linear, and a cubic represents the flow potential. The well term and the wellbore equation are kept exact. The operators are learned from the right-hand side of the simulator evaluated at projected, perturbed, and scaled states. One parametric model covers the permeability through a time scale and the other parameters through known scalars, and it serves as the forward model of least-squares and Bayesian interpretation. The repository also includes the finite-volume simulators, the classical interpretation used for comparison, and the scripts that reproduce every table and figure in the paper.
 
 ### Contents
 
@@ -58,7 +58,7 @@ The studies are run in the order below. Simulator runs, training states, and fit
 | 5 | `liquid_first_order.py` | `liquid_first_order.json` | Fig. 5 |
 | 6 | `liquid_param_study.py` | `liquid_param_study.json` | Figs. 6 and 7, Table 1 |
 | 7 | `liquid_no_lift.py` | `liquid_no_lift.json` | Fig. 6 |
-| 8 | `reprojection_checks.py` | `reprojection_checks.json` | operators and time discretisation (Sec. 5.2) |
+| 8 | `reprojection_checks.py` | `reprojection_checks.json` | operators and time discretization (Sec. 5.2) |
 | 9 | `closure_residual.py` | `closure_residual.json` | closure term of snapshot inference (Sec. 5.2) |
 | 10 | `liquid_rom.py` | `data/runs/param_rom_r14.npz` | forward model of steps 11 and 12 |
 | 11 | `liquid_inversion.py` | `liquid_inversion_lm.json`, `liquid_inversion_mcmc.json`, `liquid_inversion_posteriors.npz`, `liquid_inversion_reweight.json` | Figs. 8 and 9 |
