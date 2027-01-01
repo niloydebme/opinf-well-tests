@@ -30,6 +30,6 @@ This needs Python 3.11 with NumPy and SciPy and pdflatex with pgfplots. The full
 
 The buildup in `data/field/` is transcribed from Table 3 of Kikani and Pedrosa (1991), Perturbation analysis of stress-sensitive reservoirs, SPE Formation Evaluation 6(3), 379–386.
 
-## License
+### License
 
 MIT
