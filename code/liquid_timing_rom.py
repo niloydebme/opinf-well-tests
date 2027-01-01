@@ -1,5 +1,5 @@
 """
-Wall-clock time of the parametric liquid ROM (r = 14) on the 24 tests of Sec. 4.1 (Table 2).
+Wall-clock time of the parametric liquid ROM (r = 14) on the 24 tests of Sec. 4.1 (Fig. 7 and Table 1).
 Each test is run three times and the median is kept. The BHP error is compared with
 liquid_param_study.json as a check. Writes data/results/liquid_rom_timing.json.
 """

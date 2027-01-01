@@ -1,5 +1,5 @@
 """
-Wall-clock time of the pressure-form liquid model on the 24 tests of Sec. 4.1.
+Wall-clock time of the pressure-form liquid model on the 24 tests of Sec. 4.1 (Fig. 7 and Table 1).
 The BHP is compared with the stored run as a check. Writes data/results/liquid_fom_timing.json.
 """
 import time, json, platform
