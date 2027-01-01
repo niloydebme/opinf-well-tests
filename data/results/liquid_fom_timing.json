@@ -1,0 +1,176 @@
+{
+ "machine": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+ "min": 14.840065600001253,
+ "median": 22.750425449979957,
+ "max": 141.45629040000495,
+ "runs": [
+  {
+   "case": "te_DD_k20_g2e-04",
+   "sec": 17.054394100094214,
+   "nodes": 250,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD_k20_g5e-04",
+   "sec": 16.11086500005331,
+   "nodes": 250,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD_k20_g1e-03",
+   "sec": 16.05398620001506,
+   "nodes": 250,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD_k100_g5e-04",
+   "sec": 14.840065600001253,
+   "nodes": 250,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD_k100_g1e-03",
+   "sec": 14.901762999943458,
+   "nodes": 250,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD_k100_g2e-03",
+   "sec": 14.953023999929428,
+   "nodes": 250,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD-BU_k20_g2e-04",
+   "sec": 22.74190759996418,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD-BU_k20_g5e-04",
+   "sec": 22.784964799997397,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD-BU_k20_g1e-03",
+   "sec": 22.758943299995735,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD-BU_k100_g5e-04",
+   "sec": 21.072607600013725,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD-BU_k100_g1e-03",
+   "sec": 21.60625730000902,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_DD-BU_k100_g2e-03",
+   "sec": 21.46738419996109,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_MR-BU_k20_g2e-04",
+   "sec": 36.16742399998475,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_MR-BU_k20_g5e-04",
+   "sec": 70.92080139997415,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_MR-BU_k20_g1e-03",
+   "sec": 141.45629040000495,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_MR-BU_k100_g5e-04",
+   "sec": 103.27198489999864,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_MR-BU_k100_g1e-03",
+   "sec": 45.365053699933924,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "te_MR-BU_k100_g2e-03",
+   "sec": 109.67327429994475,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "pt_S1_C0.0015_DD-BU",
+   "sec": 48.99411830003373,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "pt_S1_C0.0015_MR-BU",
+   "sec": 34.865474299993366,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "pt_S4_C0.002_DD-BU",
+   "sec": 21.84174029994756,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "pt_S4_C0.002_MR-BU",
+   "sec": 34.75005099992268,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "pt_S9_C0.006_DD-BU",
+   "sec": 21.8610747999046,
+   "nodes": 370,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  },
+  {
+   "case": "pt_S9_C0.006_MR-BU",
+   "sec": 34.9059460000135,
+   "nodes": 610,
+   "cells": 7569,
+   "max_diff_psi": 0.0
+  }
+ ]
+}

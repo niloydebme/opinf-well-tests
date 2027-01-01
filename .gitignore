@@ -1,0 +1,10 @@
+# build output of the figures
+build/
+
+# simulator runs and caches, rebuilt by the studies
+data/runs/
+
+# run status
+progress_*.txt
+__pycache__/
+*.pyc
