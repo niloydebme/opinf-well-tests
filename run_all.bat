@@ -1,5 +1,5 @@
 @echo off
-rem Runs every study of the paper in order and rebuilds the figures.
+rem Reruns all studies of the paper and rebuilds the figures.
 cd /d "%~dp0code"
 python liquid_verify.py || exit /b 1
 python liquid_runs.py || exit /b 1
@@ -21,10 +21,10 @@ python gas_classical.py || exit /b 1
 python gas_single_case.py || exit /b 1
 python gas_param.py || exit /b 1
 python gas_fresh_tests.py || exit /b 1
+python gas_inversion.py || exit /b 1
 python lift_checks.py || exit /b 1
 python abs_errors.py || exit /b 1
 python offline_timing.py || exit /b 1
-python gas_inversion.py || exit /b 1
 python field_buildup.py || exit /b 1
 python field_late_fit.py || exit /b 1
 python field_viscosity.py || exit /b 1

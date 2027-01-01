@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs every study of the paper in order and rebuilds the figures.
+# Reruns all studies of the paper and rebuilds the figures.
 set -e
 cd "$(dirname "$0")/code"
 python liquid_verify.py
@@ -22,10 +22,10 @@ python gas_classical.py
 python gas_single_case.py
 python gas_param.py
 python gas_fresh_tests.py
+python gas_inversion.py
 python lift_checks.py
 python abs_errors.py
 python offline_timing.py
-python gas_inversion.py
 python field_buildup.py
 python field_late_fit.py
 python field_viscosity.py
